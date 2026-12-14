@@ -114,6 +114,14 @@
   touch-action: none;
 }
 
+/* Phones: a long press on a skin must start a drag, not the image menu or text selection. */
+.tier-item-card[data-draggable="true"],
+.tier-item-card[data-draggable="true"] img {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 .tier-item-card:active {
   cursor: grabbing;
 }

@@ -8,7 +8,7 @@ export default function RankPage() {
   return (
     <div className="tier-page tier-page--rank">
       <PageMeta title={`Rank · ${list.name}`} description={list.rankLead} />
-      <RankPageClient />
+      <RankPageClient key={list.id} />
     </div>
   );
 }

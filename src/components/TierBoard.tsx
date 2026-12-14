@@ -12,12 +12,10 @@ import {
   type DragOverEvent,
   type DragStartEvent,
 } from "@dnd-kit/core";
-import {
-  SortableContext,
-  rectSortingStrategy,
-} from "@dnd-kit/sortable";
-import { useState } from "react";
+import { SortableContext, rectSortingStrategy } from "@dnd-kit/sortable";
+import { useEffect, useRef, useState } from "react";
 
+import { hasPlacements, type RankProgress } from "../lib/progress";
 import type { TierBoardState } from "../lib/types";
 import { TIERS } from "../lib/types";
 import { useTierListContext } from "../hooks/useTierListContext";
@@ -39,6 +37,10 @@ type TierBoardProps = {
     displayName: string,
     honeypot: string,
   ) => Promise<void>;
+  /** Called after every change, to keep unfinished work. */
+  onProgress?: (progress: RankProgress) => void;
+  /** Shows a "Start over" button; gets the name typed so far. */
+  onReset?: (displayName: string) => void;
 };
 
 function isContainerId(id: string): id is ContainerId {
@@ -68,6 +70,8 @@ export function TierBoard({
   submitLabel = "Submit tier list",
   showHoneypot = true,
   onSubmit,
+  onProgress,
+  onReset,
 }: TierBoardProps) {
   const { list, itemMap } = useTierListContext();
   const [state, setState] = useState<TierBoardState>(initialState);
@@ -76,6 +80,14 @@ export function TierBoard({
   const [honeypot, setHoneypot] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const onProgressRef = useRef(onProgress);
+  useEffect(() => {
+    onProgressRef.current = onProgress;
+  });
+  useEffect(() => {
+    onProgressRef.current?.({ state, displayName });
+  }, [state, displayName]);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -102,7 +114,11 @@ export function TierBoard({
       const activeContainer = findContainerInState(current, activeItemId);
       const overContainer = findContainerInState(current, overId);
 
-      if (!activeContainer || !overContainer || activeContainer === overContainer) {
+      if (
+        !activeContainer ||
+        !overContainer ||
+        activeContainer === overContainer
+      ) {
         return current;
       }
 
@@ -125,6 +141,10 @@ export function TierBoard({
 
       return next;
     });
+  }
+
+  function handleDragCancel() {
+    setActiveId(null);
   }
 
   function handleDragEnd(event: DragEndEvent) {
@@ -166,6 +186,7 @@ export function TierBoard({
       onDragStart={handleDragStart}
       onDragOver={handleDragOver}
       onDragEnd={handleDragEnd}
+      onDragCancel={handleDragCancel}
     >
       <div
         className={`tier-rank-layout${list.labeledImages ? " tier-rank-layout--labeled-images" : ""}${list.wideImages ? " tier-rank-layout--wide-images" : ""}`}
@@ -232,6 +253,21 @@ export function TierBoard({
             >
               {submitting ? "Saving..." : submitLabel}
             </button>
+
+            {onReset && hasPlacements(state) ? (
+              <button
+                type="button"
+                onClick={() => {
+                  if (window.confirm("Clear every tier and start over?")) {
+                    onReset(displayName);
+                  }
+                }}
+                disabled={submitting}
+                className="tier-btn tier-btn-ghost"
+              >
+                Start over
+              </button>
+            ) : null}
           </div>
         </aside>
       </div>
