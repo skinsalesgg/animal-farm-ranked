@@ -28,7 +28,7 @@ export function CommunityTierList({
 
   return (
     <div
-      className={`tier-board${list.labeledImages ? " tier-board--labeled-images" : ""}`}
+      className={`tier-board${list.labeledImages ? " tier-board--labeled-images" : ""}${list.wideImages ? " tier-board--wide-images" : ""}`}
     >
       {TIERS.map((tier) => (
         <div key={tier} className="tier-row">

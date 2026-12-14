@@ -583,6 +583,59 @@
   height: 5rem;
 }
 
+/* Lists with wide images (weapon skins): 4:3 tiles instead of squares. */
+.tier-rank-layout--wide-images .tier-dropzone:not(:has(.tier-placeholder)) {
+  grid-template-columns: repeat(auto-fill, 6rem);
+}
+
+.tier-rank-layout--wide-images .tier-dropzone > div:not(.tier-placeholder),
+.tier-rank-layout--wide-images .tier-board .tier-item-card--image-only,
+.tier-rank-layout--wide-images
+  .tier-board
+  .tier-item-card--image-only
+  .tier-item-image-wrap,
+.tier-rank-layout--wide-images .tier-board .tier-item-image-wrap {
+  width: 6rem;
+  height: 4.5rem;
+}
+
+.tier-rank-layout--wide-images .tier-unranked-grid {
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+}
+
+.tier-rank-layout--wide-images .tier-unranked-grid .tier-item-image-wrap {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.tier-drag-overlay--wide-images .tier-drag-preview {
+  width: 6rem;
+  height: 4.5rem;
+  background: none;
+}
+
+.tier-drag-overlay--wide-images .tier-drag-preview-image {
+  width: 6rem;
+  height: 4.5rem;
+}
+
+.tier-page--community
+  .tier-board--wide-images
+  .tier-dropzone:not(:has(.tier-placeholder)) {
+  grid-template-columns: repeat(auto-fill, 7.5rem);
+}
+
+.tier-page--community .tier-board--wide-images .tier-item-card {
+  width: 7.5rem;
+}
+
+.tier-page--community .tier-board--wide-images .tier-item-image-wrap {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
 /* --- Community page --- */
 .tier-page--community {
   max-width: 72rem;
