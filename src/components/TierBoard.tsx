@@ -168,7 +168,7 @@ export function TierBoard({
       onDragEnd={handleDragEnd}
     >
       <div
-        className={`tier-rank-layout${list.labeledImages ? " tier-rank-layout--labeled-images" : ""}`}
+        className={`tier-rank-layout${list.labeledImages ? " tier-rank-layout--labeled-images" : ""}${list.wideImages ? " tier-rank-layout--wide-images" : ""}`}
       >
         <div className="tier-board">
           {TIERS.map((tier) => (
@@ -238,7 +238,7 @@ export function TierBoard({
 
       <DragOverlay
         dropAnimation={null}
-        className={`tier-drag-overlay${list.labeledImages ? " tier-drag-overlay--labeled-images" : ""}`}
+        className={`tier-drag-overlay${list.labeledImages ? " tier-drag-overlay--labeled-images" : ""}${list.wideImages ? " tier-drag-overlay--wide-images" : ""}`}
       >
         {activeItem ? <TierDragPreview item={activeItem} /> : null}
       </DragOverlay>

@@ -583,6 +583,109 @@
   height: 5rem;
 }
 
+/* Lists with wide images (weapon skins): compact 4:3 tiles, and on wide
+   screens a sticky pool that scrolls on its own, so full tiers stay usable. */
+.tier-page--rank:has(.tier-rank-layout--wide-images) {
+  max-width: 80rem;
+}
+
+.tier-rank-layout--wide-images .tier-dropzone {
+  min-height: 4rem;
+  padding: var(--space-1) var(--space-2);
+}
+
+.tier-rank-layout--wide-images .tier-dropzone:not(:has(.tier-placeholder)) {
+  grid-template-columns: repeat(auto-fill, 5rem);
+  gap: var(--space-1);
+}
+
+.tier-rank-layout--wide-images .tier-dropzone > div:not(.tier-placeholder),
+.tier-rank-layout--wide-images .tier-board .tier-item-card--image-only,
+.tier-rank-layout--wide-images
+  .tier-board
+  .tier-item-card--image-only
+  .tier-item-image-wrap,
+.tier-rank-layout--wide-images .tier-board .tier-item-image-wrap {
+  width: 5rem;
+  height: 3.75rem;
+}
+
+.tier-rank-layout--wide-images .tier-unranked-grid {
+  grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
+  gap: var(--space-1);
+  padding: var(--space-2);
+}
+
+.tier-rank-layout--wide-images .tier-unranked-grid .tier-item-card {
+  gap: 0;
+  padding: 0;
+}
+
+.tier-rank-layout--wide-images .tier-unranked-grid .tier-item-image-wrap {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.tier-rank-layout--wide-images .tier-unranked-grid .tier-item-name {
+  -webkit-line-clamp: 1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+@media (min-width: 901px) {
+  .tier-rank-layout--wide-images {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+  }
+
+  .tier-rank-layout--wide-images .tier-rank-sidebar {
+    position: sticky;
+    top: var(--space-4);
+    max-height: calc(100vh - 2 * var(--space-4));
+  }
+
+  .tier-rank-layout--wide-images .tier-unranked-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .tier-rank-layout--wide-images .tier-unranked-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+.tier-drag-overlay--wide-images .tier-drag-preview {
+  width: 5rem;
+  height: 3.75rem;
+  background: none;
+}
+
+.tier-drag-overlay--wide-images .tier-drag-preview-image {
+  width: 5rem;
+  height: 3.75rem;
+}
+
+.tier-page--community
+  .tier-board--wide-images
+  .tier-dropzone:not(:has(.tier-placeholder)) {
+  grid-template-columns: repeat(auto-fill, 7.5rem);
+}
+
+.tier-page--community .tier-board--wide-images .tier-item-card {
+  width: 7.5rem;
+}
+
+.tier-page--community .tier-board--wide-images .tier-item-image-wrap {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
 /* --- Community page --- */
 .tier-page--community {
   max-width: 72rem;
