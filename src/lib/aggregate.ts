@@ -85,19 +85,13 @@ export function groupByCommunityTier(
 
 export function placementsToTierState(
   placements: Array<{ tier: Tier; itemId: string }>,
-  itemMap: Map<string, TierItem>,
 ): Record<Tier, string[]> {
   const state = Object.fromEntries(
     TIERS.map((tier) => [tier, [] as string[]]),
   ) as Record<Tier, string[]>;
 
-  const sorted = [...placements].sort((a, b) => {
-    if (a.tier !== b.tier) return TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier);
-    const orderA = itemMap.get(a.itemId)?.sortOrder ?? 0;
-    const orderB = itemMap.get(b.itemId)?.sortOrder ?? 0;
-    return orderA - orderB;
-  });
-
+  // Placements arrive in the voter's order inside each tier; keep it.
+  const sorted = placements;
   for (const placement of sorted) {
     if (isValidTier(placement.tier)) {
       state[placement.tier].push(placement.itemId);
