@@ -11,7 +11,7 @@ type PersonalTierListProps = {
 
 export function PersonalTierList({ placements }: PersonalTierListProps) {
   const { list, itemMap } = useTierListContext();
-  const state = placementsToTierState(placements, itemMap);
+  const state = placementsToTierState(placements);
 
   return (
     <div

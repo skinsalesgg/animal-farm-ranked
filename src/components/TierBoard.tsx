@@ -12,7 +12,11 @@ import {
   type DragOverEvent,
   type DragStartEvent,
 } from "@dnd-kit/core";
-import { SortableContext, rectSortingStrategy } from "@dnd-kit/sortable";
+import {
+  SortableContext,
+  arrayMove,
+  rectSortingStrategy,
+} from "@dnd-kit/sortable";
 import { useEffect, useRef, useState } from "react";
 
 import { hasPlacements, type RankProgress } from "../lib/progress";
@@ -20,6 +24,7 @@ import type { TierBoardState } from "../lib/types";
 import { TIERS } from "../lib/types";
 import { useTierListContext } from "../hooks/useTierListContext";
 
+import { ExportImageButton } from "./ExportImageButton";
 import { SortableTierItemCard } from "./SortableTierItemCard";
 import { TierDragPreview } from "./TierItemCard";
 import { TierRow } from "./TierRow";
@@ -137,7 +142,13 @@ export function TierBoard({
         (id) => id !== activeItemId,
       );
 
-      next[overContainer].push(activeItemId);
+      // Drop next to the item under the pointer, or at the end of an empty spot.
+      const overIndex = next[overContainer].indexOf(overId);
+      if (overIndex === -1) {
+        next[overContainer].push(activeItemId);
+      } else {
+        next[overContainer].splice(overIndex, 0, activeItemId);
+      }
 
       return next;
     });
@@ -149,7 +160,25 @@ export function TierBoard({
 
   function handleDragEnd(event: DragEndEvent) {
     setActiveId(null);
-    void event;
+    const { active, over } = event;
+    if (!over) return;
+
+    const activeItemId = String(active.id);
+    const overId = String(over.id);
+    if (activeItemId === overId) return;
+
+    // Reorder inside a tier. Order is only for looks: scores use the tier alone.
+    setState((current) => {
+      const container = findContainerInState(current, activeItemId);
+      if (!container || findContainerInState(current, overId) !== container) {
+        return current;
+      }
+      const items = current[container];
+      const from = items.indexOf(activeItemId);
+      const to = isContainerId(overId) ? items.length - 1 : items.indexOf(overId);
+      if (from === -1 || to === -1 || from === to) return current;
+      return { ...current, [container]: arrayMove(items, from, to) };
+    });
   }
 
   async function handleSubmit() {
@@ -253,6 +282,10 @@ export function TierBoard({
             >
               {submitting ? "Saving..." : submitLabel}
             </button>
+
+            {hasPlacements(state) ? (
+              <ExportImageButton tiers={state} name={displayName} />
+            ) : null}
 
             {onReset && hasPlacements(state) ? (
               <button

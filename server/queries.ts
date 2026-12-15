@@ -13,6 +13,18 @@ async function ensureMigrated() {
   }
 }
 
+/** 1-based position of each item inside its tier, in the order submitted. */
+function ranksInTier(placements: Array<{ itemId: string; tier: string }>) {
+  const counts = new Map<string, number>();
+  const ranks = new Map<string, number>();
+  for (const placement of placements) {
+    const next = (counts.get(placement.tier) ?? 0) + 1;
+    counts.set(placement.tier, next);
+    ranks.set(placement.itemId, next);
+  }
+  return ranks;
+}
+
 export async function ensureListItemsSeeded(listId: string) {
   await ensureMigrated();
 
@@ -124,7 +136,12 @@ export async function getSubmissionById(listId: string, id: string) {
   if (!submission) return null;
 
   const placementsResult = await client.execute({
-    sql: "SELECT item_id, tier FROM placements WHERE submission_id = ? AND list_id = ?",
+    // rank_in_tier is the voter's order inside a tier (0 on older submissions,
+    // which fall back to the list's own order).
+    sql: `SELECT p.item_id, p.tier FROM placements p
+          LEFT JOIN tier_items ti ON ti.list_id = p.list_id AND ti.id = p.item_id
+          WHERE p.submission_id = ? AND p.list_id = ?
+          ORDER BY p.rank_in_tier, ti.sort_order, p.id`,
     args: [id, listId],
   });
 
@@ -188,15 +205,17 @@ export async function createSubmission(input: {
     ],
   });
 
+  const ranks = ranksInTier(input.placements);
   for (const placement of input.placements) {
     await client.execute({
       sql: `INSERT INTO placements (submission_id, list_id, item_id, tier, rank_in_tier)
-            VALUES (?, ?, ?, ?, 0)`,
+            VALUES (?, ?, ?, ?, ?)`,
       args: [
         submissionId,
         input.listId,
         placement.itemId,
         placement.tier,
+        ranks.get(placement.itemId) ?? 0,
       ],
     });
   }
@@ -263,15 +282,17 @@ export async function updateSubmissionPlacements(input: {
       args: [input.submissionId, input.listId],
     });
 
+    const ranks = ranksInTier(input.placements);
     for (const placement of input.placements) {
       await client.execute({
         sql: `INSERT INTO placements (submission_id, list_id, item_id, tier, rank_in_tier)
-              VALUES (?, ?, ?, ?, 0)`,
+              VALUES (?, ?, ?, ?, ?)`,
         args: [
           input.submissionId,
           input.listId,
           placement.itemId,
           placement.tier,
+          ranks.get(placement.itemId) ?? 0,
         ],
       });
     }

@@ -36,7 +36,7 @@ export default function AdminEditPage() {
         const submission = await rankingsApi.getSubmission(list.id, id!);
         if (cancelled) return;
 
-        const tierState = placementsToTierState(submission.placements, itemMap);
+        const tierState = placementsToTierState(submission.placements);
         setInitialState({ ...tierState, unranked: [] });
         setDisplayName(submission.displayName?.trim() ?? "");
       } catch (fetchError) {

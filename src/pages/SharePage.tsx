@@ -4,7 +4,9 @@ import { Link, useParams } from "react-router-dom";
 import { rankingsApi } from "../api/rankings";
 import type { Tier } from "../lib/types";
 import { PageMeta } from "../components/PageMeta";
+import { ExportImageButton } from "../components/ExportImageButton";
 import { PersonalTierList } from "../components/PersonalTierList";
+import { placementsToTierState } from "../lib/aggregate";
 import { useTierListContext } from "../hooks/useTierListContext";
 
 export default function SharePage() {
@@ -64,6 +66,13 @@ export default function SharePage() {
           ) : null}
         </div>
         <div className="tier-page-header-actions">
+          {!loading && !error ? (
+            <ExportImageButton
+              tiers={placementsToTierState(placements)}
+              name={pageTitle}
+              className="tier-btn tier-btn-ghost tier-page-cta"
+            />
+          ) : null}
           <button
             type="button"
             onClick={handleCopyLink}
