@@ -1,34 +1,34 @@
 import type { TierListDefinition } from "./types";
 
-const FLOAT_RESELLERS: TierListDefinition = {
-  id: "float-resellers",
-  slug: "float-resellers",
-  name: "Float Re-sellers",
+const CSFLOAT_SELLERS: TierListDefinition = {
+  id: "csfloat-sellers",
+  slug: "csfloat-sellers",
+  name: "CSFloat Sellers",
   eyebrow: "Counter-Strike 2 · Traders",
-  description: "Community tier lists for 30 CS2 float re-sellers.",
-  rankTitle: "Rank the float re-sellers",
+  description: "Community tier lists for 30 CSFloat sellers.",
+  rankTitle: "Rank the CSFloat sellers",
   rankLead:
-    "Drag each float re-seller into a tier, from S down to LMAO. You don't need to use every tier — unused tiers are ignored on submit.",
+    "Drag each CSFloat seller into a tier, from S down to LMAO. You don't need to use every tier — unused tiers are ignored on submit.",
   tiers: [
     { id: "S", label: "S" },
-    { id: "GREAT", label: "GREAT" },
     { id: "GOOD", label: "GOOD" },
     { id: "MID", label: "MID" },
+    { id: "BAD", label: "BAD" },
     { id: "EVIL", label: "EVIL" },
     { id: "BAN_THEM", label: "BAN THEM" },
     { id: "WHO", label: "WHO" },
     { id: "LMAO", label: "LMAO" },
   ],
-  communityTitle: "Float Re-sellers",
+  communityTitle: "CSFloat Sellers",
   communityLead: "",
   unrankedCopy: (remaining, total) =>
-    `Drag all ${total} re-sellers into tiers above (${remaining} remaining)`,
+    `Drag all ${total} sellers into tiers above (${remaining} remaining)`,
   items: [
     {
       id: "76561198305185709",
       name: "!Chez 🔥 TRADING 500 knives",
       label: "!Chez 🔥 TRADING 500 knives",
-      imageUrl: "/lists/float-resellers/chezchezchez.webp",
+      imageUrl: "/lists/csfloat-sellers/chezchezchez.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561198305185709" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561198305185709" },
@@ -39,7 +39,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561198129444463",
       name: "!filimon [H] 350 knife for trade",
       label: "!filimon [H] 350 knife for trade",
-      imageUrl: "/lists/float-resellers/filimon-trade.webp",
+      imageUrl: "/lists/csfloat-sellers/filimon-trade.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561198129444463" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561198129444463" },
@@ -50,7 +50,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561199228663599",
       name: "!sadida🔥 TRADING 470 KNIVES",
       label: "!sadida🔥 TRADING 470 KNIVES",
-      imageUrl: "/lists/float-resellers/sadidacs.webp",
+      imageUrl: "/lists/csfloat-sellers/sadidacs.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561199228663599" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561199228663599" },
@@ -61,7 +61,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561198843441243",
       name: ":)",
       label: ":)",
-      imageUrl: "/lists/float-resellers/76561198843441243.webp",
+      imageUrl: "/lists/csfloat-sellers/76561198843441243.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561198843441243" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561198843441243" },
@@ -72,7 +72,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561198344873510",
       name: "_DeadLacks_",
       label: "_DeadLacks_",
-      imageUrl: "/lists/float-resellers/deadlacks.webp",
+      imageUrl: "/lists/csfloat-sellers/deadlacks.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561198344873510" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561198344873510" },
@@ -83,7 +83,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561198822710306",
       name: "ChickenOnAHorse (马上的鸡）",
       label: "ChickenOnAHorse (马上的鸡）",
-      imageUrl: "/lists/float-resellers/chickenonahorse.webp",
+      imageUrl: "/lists/csfloat-sellers/chickenonahorse.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561198822710306" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561198822710306" },
@@ -94,7 +94,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561199221854193",
       name: "CHUNGA CHANGA",
       label: "CHUNGA CHANGA",
-      imageUrl: "/lists/float-resellers/chungchang123.webp",
+      imageUrl: "/lists/csfloat-sellers/chungchang123.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561199221854193" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561199221854193" },
@@ -105,7 +105,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561198080434835",
       name: "CorbZ",
       label: "CorbZ",
-      imageUrl: "/lists/float-resellers/corbzcs.webp",
+      imageUrl: "/lists/csfloat-sellers/corbzcs.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561198080434835" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561198080434835" },
@@ -116,7 +116,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561198810542802",
       name: "DipyBrick",
       label: "DipyBrick",
-      imageUrl: "/lists/float-resellers/dipybrick.webp",
+      imageUrl: "/lists/csfloat-sellers/dipybrick.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561198810542802" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561198810542802" },
@@ -127,7 +127,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561197967437401",
       name: "dominic (清理库存)",
       label: "dominic (清理库存)",
-      imageUrl: "/lists/float-resellers/dom137.webp",
+      imageUrl: "/lists/csfloat-sellers/dom137.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561197967437401" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561197967437401" },
@@ -138,7 +138,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561198046098201",
       name: "Drututt",
       label: "Drututt",
-      imageUrl: "/lists/float-resellers/max5555556.webp",
+      imageUrl: "/lists/csfloat-sellers/max5555556.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561198046098201" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561198046098201" },
@@ -149,7 +149,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561197969073505",
       name: "Ean",
       label: "Ean",
-      imageUrl: "/lists/float-resellers/76561197969073505.webp",
+      imageUrl: "/lists/csfloat-sellers/76561197969073505.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561197969073505" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561197969073505" },
@@ -160,7 +160,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561198090566832",
       name: "goodvibes",
       label: "goodvibes",
-      imageUrl: "/lists/float-resellers/goodvibes444.webp",
+      imageUrl: "/lists/csfloat-sellers/goodvibes444.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561198090566832" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561198090566832" },
@@ -171,7 +171,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561198377123154",
       name: "green nugget",
       label: "green nugget",
-      imageUrl: "/lists/float-resellers/animekal.webp",
+      imageUrl: "/lists/csfloat-sellers/animekal.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561198377123154" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561198377123154" },
@@ -182,7 +182,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561198044078426",
       name: "Hinjeniero",
       label: "Hinjeniero",
-      imageUrl: "/lists/float-resellers/hinjenierorocoso.webp",
+      imageUrl: "/lists/csfloat-sellers/hinjenierorocoso.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561198044078426" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561198044078426" },
@@ -193,7 +193,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561198369703449",
       name: "jie 回收csgo高端皮肤",
       label: "jie 回收csgo高端皮肤",
-      imageUrl: "/lists/float-resellers/76561198369703449.webp",
+      imageUrl: "/lists/csfloat-sellers/76561198369703449.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561198369703449" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561198369703449" },
@@ -204,7 +204,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561197960423112",
       name: "Jon λ",
       label: "Jon λ",
-      imageUrl: "/lists/float-resellers/sephiroth7.webp",
+      imageUrl: "/lists/csfloat-sellers/sephiroth7.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561197960423112" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561197960423112" },
@@ -215,7 +215,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561198866360563",
       name: "Karrameli",
       label: "Karrameli",
-      imageUrl: "/lists/float-resellers/krrmli.webp",
+      imageUrl: "/lists/csfloat-sellers/krrmli.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561198866360563" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561198866360563" },
@@ -226,7 +226,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561199544885093",
       name: "KING",
       label: "KING",
-      imageUrl: "/lists/float-resellers/cherrykng.webp",
+      imageUrl: "/lists/csfloat-sellers/cherrykng.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561199544885093" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561199544885093" },
@@ -237,7 +237,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561198929990646",
       name: "KingRage",
       label: "KingRage",
-      imageUrl: "/lists/float-resellers/kingrage83.webp",
+      imageUrl: "/lists/csfloat-sellers/kingrage83.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561198929990646" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561198929990646" },
@@ -248,7 +248,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561198203591217",
       name: "LeoN",
       label: "LeoN",
-      imageUrl: "/lists/float-resellers/kato-king.webp",
+      imageUrl: "/lists/csfloat-sellers/kato-king.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561198203591217" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561198203591217" },
@@ -259,7 +259,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561198314694204",
       name: "mast1",
       label: "mast1",
-      imageUrl: "/lists/float-resellers/an9masti.webp",
+      imageUrl: "/lists/csfloat-sellers/an9masti.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561198314694204" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561198314694204" },
@@ -270,7 +270,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561197998583791",
       name: "MVPHAS",
       label: "MVPHAS",
-      imageUrl: "/lists/float-resellers/mvphas.webp",
+      imageUrl: "/lists/csfloat-sellers/mvphas.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561197998583791" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561197998583791" },
@@ -281,7 +281,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561199559181581",
       name: "omegapavel225",
       label: "omegapavel225",
-      imageUrl: "/lists/float-resellers/omegapavel225.webp",
+      imageUrl: "/lists/csfloat-sellers/omegapavel225.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561199559181581" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561199559181581" },
@@ -292,7 +292,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561198073900734",
       name: "RobertBaratheon",
       label: "RobertBaratheon",
-      imageUrl: "/lists/float-resellers/kingbobberino.webp",
+      imageUrl: "/lists/csfloat-sellers/kingbobberino.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561198073900734" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561198073900734" },
@@ -303,7 +303,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561198016671303",
       name: "SpectralOwl",
       label: "SpectralOwl",
-      imageUrl: "/lists/float-resellers/spectralowl.webp",
+      imageUrl: "/lists/csfloat-sellers/spectralowl.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561198016671303" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561198016671303" },
@@ -314,7 +314,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561199522766118",
       name: "StickerCraft",
       label: "StickerCraft",
-      imageUrl: "/lists/float-resellers/stickercraft.webp",
+      imageUrl: "/lists/csfloat-sellers/stickercraft.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561199522766118" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561199522766118" },
@@ -325,7 +325,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561198841365001",
       name: "The Frankening",
       label: "The Frankening",
-      imageUrl: "/lists/float-resellers/gladimhere.webp",
+      imageUrl: "/lists/csfloat-sellers/gladimhere.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561198841365001" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561198841365001" },
@@ -336,7 +336,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561199414006516",
       name: "WIRES",
       label: "WIRES",
-      imageUrl: "/lists/float-resellers/wirescs.webp",
+      imageUrl: "/lists/csfloat-sellers/wirescs.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561199414006516" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561199414006516" },
@@ -347,7 +347,7 @@ const FLOAT_RESELLERS: TierListDefinition = {
       id: "76561198159664744",
       name: "デジ・キン合同会社",
       label: "デジ・キン合同会社",
-      imageUrl: "/lists/float-resellers/76561198159664744.webp",
+      imageUrl: "/lists/csfloat-sellers/76561198159664744.webp",
       links: [
         { label: "Steam", href: "https://steamcommunity.com/profiles/76561198159664744" },
         { label: "CSFloat", href: "https://csfloat.com/stall/76561198159664744" },
@@ -357,4 +357,4 @@ const FLOAT_RESELLERS: TierListDefinition = {
   ],
 };
 
-export default FLOAT_RESELLERS;
+export default CSFLOAT_SELLERS;

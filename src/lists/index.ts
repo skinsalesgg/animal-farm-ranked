@@ -3,7 +3,7 @@ import kato2014Papers from "./kato-2014-papers";
 import cs2RushMaps from "./cs2-rush-maps";
 import ak47Skins from "./ak-47-skins";
 import m4a4Skins from "./m4a4-skins";
-import floatResellers from "./float-resellers";
+import csfloatSellers from "./csfloat-sellers";
 import { DEFAULT_TIERS } from "../lib/tiers";
 import type { TierBoardState } from "../lib/types";
 import type { TierDefinition, TierListDefinition, TierListItem } from "./types";
@@ -15,7 +15,7 @@ export const TIER_LISTS: TierListDefinition[] = [
   cs2RushMaps,
   ak47Skins,
   m4a4Skins,
-  floatResellers,
+  csfloatSellers,
 ];
 
 const byId = new Map(TIER_LISTS.map((list) => [list.id, list]));
