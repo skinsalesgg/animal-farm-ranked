@@ -2,6 +2,8 @@ export type TierDefinition = {
   /** Stored with each placement: never change it once a list has submissions. */
   id: string;
   label: string;
+  /** With "most-votes", a tie goes to the other tier (e.g. "don't know them"). */
+  losesTies?: boolean;
 };
 
 export type TierItemLink = {
@@ -45,7 +47,8 @@ export type TierListDefinition = {
   /**
    * How votes pick an item's community tier. "average" (default) scores the
    * tiers as evenly spaced and averages them. "most-votes" takes the tier most
-   * people chose, the lower one on a tie: for tiers that aren't an even scale.
+   * people chose, the lower one on a tie (see `losesTies`): for tiers that
+   * aren't an even scale.
    */
   communityRule?: "average" | "most-votes";
   /** Tiers from best to worst. Defaults to S through F. */
