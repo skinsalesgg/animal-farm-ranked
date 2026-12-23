@@ -125,16 +125,10 @@ export function TierBoard({
         return current;
       }
 
-      const next: TierBoardState = {
-        S: [...current.S],
-        A: [...current.A],
-        B: [...current.B],
-        C: [...current.C],
-        D: [...current.D],
-        E: [...current.E],
-        F: [...current.F],
-        unranked: [...current.unranked],
-      };
+      // Copy every container: tiers differ per list (not always S–F).
+      const next = Object.fromEntries(
+        Object.entries(current).map(([container, ids]) => [container, [...ids]]),
+      ) as TierBoardState;
 
       next[activeContainer] = next[activeContainer].filter(
         (id) => id !== activeItemId,
