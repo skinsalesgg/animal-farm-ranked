@@ -27,6 +27,8 @@ export type AggregatedItem = {
   score: number;
   votes: number;
   communityTier: Tier;
+  /** Votes for `communityTier`. Only set on lists ranked by most votes. */
+  tierVotes?: number;
 };
 
 /** Item ids per tier id, plus the unranked pool. */

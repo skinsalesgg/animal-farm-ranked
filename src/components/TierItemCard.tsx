@@ -7,6 +7,8 @@ type TierItemCardProps = {
   hideName?: boolean;
   score?: number;
   votes?: number;
+  /** Votes for the tier the item is in: shown instead of the average score. */
+  tierVotes?: number;
   draggable?: boolean;
   dragging?: boolean;
 };
@@ -18,13 +20,19 @@ export function TierItemCard({
   hideName = false,
   score,
   votes,
+  tierVotes,
   draggable = false,
   dragging = false,
 }: TierItemCardProps) {
-  const tooltip =
-    typeof score === "number" && typeof votes === "number"
-      ? `${item.label} · ${score.toFixed(2)} · ${votes} vote${votes === 1 ? "" : "s"}`
-      : item.label;
+  let voteSummary: string | null = null;
+  if (typeof score === "number" && typeof votes === "number") {
+    const voteWord = `vote${votes === 1 ? "" : "s"}`;
+    voteSummary =
+      typeof tierVotes === "number"
+        ? `${tierVotes} of ${votes} ${voteWord}`
+        : `${score.toFixed(2)} · ${votes} ${voteWord}`;
+  }
+  const tooltip = voteSummary ? `${item.label} · ${voteSummary}` : item.label;
 
   // Image-only tiles have no room for text. On draggable cards a plain click
   // still opens a link: the drag sensor needs a few pixels of movement first.
@@ -48,10 +56,8 @@ export function TierItemCard({
         showMeta ? (
           <>
             {!hideName ? <p className="tier-item-name">{item.label}</p> : null}
-            {typeof score === "number" && typeof votes === "number" ? (
-              <p className="tier-item-meta">
-                {score.toFixed(2)} · {votes} vote{votes === 1 ? "" : "s"}
-              </p>
+            {voteSummary ? (
+              <p className="tier-item-meta">{voteSummary}</p>
             ) : null}
           </>
         ) : (

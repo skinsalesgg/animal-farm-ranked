@@ -74,6 +74,49 @@ export function aggregatePlacements(
   return aggregated;
 }
 
+/**
+ * Community tiers by most votes: each item goes in the tier most people chose,
+ * the lower one on a tie. Inside a tier, the largest share of votes comes first.
+ */
+export function aggregateByMostVotes(
+  placements: TierPlacement[],
+  items: TierItem[],
+  tierIds: readonly Tier[],
+): AggregatedItem[] {
+  const aggregated = aggregatePlacements(placements, items, tierIds);
+
+  const countsByItem = new Map<string, Map<Tier, number>>();
+  for (const { itemId, tier } of placements) {
+    const counts = countsByItem.get(itemId) ?? new Map<Tier, number>();
+    counts.set(tier, (counts.get(tier) ?? 0) + 1);
+    countsByItem.set(itemId, counts);
+  }
+
+  for (const entry of aggregated) {
+    const counts = countsByItem.get(entry.item.id);
+    let tierVotes = 0;
+    // Best tier to worst, so ">=" gives a tie to the lower tier.
+    for (const tier of tierIds) {
+      const count = counts?.get(tier) ?? 0;
+      if (count > 0 && count >= tierVotes) {
+        entry.communityTier = tier;
+        tierVotes = count;
+      }
+    }
+    entry.tierVotes = tierVotes;
+  }
+
+  const share = (entry: AggregatedItem) =>
+    entry.votes > 0 ? (entry.tierVotes ?? 0) / entry.votes : 0;
+
+  return aggregated.sort(
+    (a, b) =>
+      share(b) - share(a) ||
+      b.votes - a.votes ||
+      a.item.name.localeCompare(b.item.name),
+  );
+}
+
 export function groupByCommunityTier(
   aggregated: AggregatedItem[],
   tierIds: readonly Tier[],

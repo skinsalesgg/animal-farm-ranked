@@ -20,6 +20,7 @@ const CSFLOAT_SELLERS: TierListDefinition = {
     ],
   },
   allowPartial: true,
+  communityRule: "most-votes",
   tiers: [
     { id: "GOAT", label: "GOAT" },
     { id: "GOOD", label: "GOOD" },

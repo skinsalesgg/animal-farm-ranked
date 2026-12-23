@@ -42,6 +42,12 @@ export type TierListDefinition = {
   };
   /** Let people submit with some items still unranked (at least one placed). */
   allowPartial?: boolean;
+  /**
+   * How votes pick an item's community tier. "average" (default) scores the
+   * tiers as evenly spaced and averages them. "most-votes" takes the tier most
+   * people chose, the lower one on a tie: for tiers that aren't an even scale.
+   */
+  communityRule?: "average" | "most-votes";
   /** Tiers from best to worst. Defaults to S through F. */
   tiers?: TierDefinition[];
   items: TierListItem[];

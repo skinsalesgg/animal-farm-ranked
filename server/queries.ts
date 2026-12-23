@@ -4,7 +4,10 @@ import {
   getTierListById,
   placementCountError,
 } from "../src/lists";
-import { aggregatePlacements } from "../src/lib/aggregate";
+import {
+  aggregateByMostVotes,
+  aggregatePlacements,
+} from "../src/lib/aggregate";
 import { isValidTier } from "../src/lib/tiers";
 import type { Tier, TierPlacement } from "../src/lib/types";
 import { client, migrateDatabase } from "./db";
@@ -184,9 +187,13 @@ export async function getCommunityData(listId: string) {
   }
 
   const allPlacements = await getAllPlacements(listId);
+  const aggregate =
+    list.communityRule === "most-votes"
+      ? aggregateByMostVotes
+      : aggregatePlacements;
   return {
     submissionCount: await getSubmissionCount(listId),
-    aggregated: aggregatePlacements(allPlacements, list.items, getTierIds(list)),
+    aggregated: aggregate(allPlacements, list.items, getTierIds(list)),
   };
 }
 
