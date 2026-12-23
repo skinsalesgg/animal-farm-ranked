@@ -2,7 +2,12 @@ import { Hono, type Context } from "hono";
 import { getCookie, setCookie } from "hono/cookie";
 import { nanoid } from "nanoid";
 
-import { getItemMap, getTierIds, getTierListById } from "../../src/lists";
+import {
+  getItemMap,
+  getTierIds,
+  getTierListById,
+  placementCountError,
+} from "../../src/lists";
 import { isValidTier } from "../../src/lib/tiers";
 import type { Tier } from "../../src/lib/types";
 import { requireAdmin } from "../auth";
@@ -108,8 +113,9 @@ rankingsRoutes.post("/submissions", async (c) => {
   }
 
   const placements = body.placements ?? [];
-  if (placements.length !== itemMap.size) {
-    return c.json({ error: "Every item must be placed in a tier." }, 400);
+  const countError = placementCountError(list, placements.length);
+  if (countError) {
+    return c.json({ error: countError }, 400);
   }
 
   const seen = new Set<string>();
@@ -174,8 +180,9 @@ async function updateSubmissionHandler(c: Context) {
   }>();
 
   const placements = body.placements ?? [];
-  if (placements.length !== itemMap.size) {
-    return c.json({ error: "Every item must be placed in a tier." }, 400);
+  const countError = placementCountError(list, placements.length);
+  if (countError) {
+    return c.json({ error: countError }, 400);
   }
 
   const seen = new Set<string>();

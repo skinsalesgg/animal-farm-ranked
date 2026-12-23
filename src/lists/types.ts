@@ -40,6 +40,8 @@ export type TierListDefinition = {
     /** What to weigh, in order. */
     criteria: string[];
   };
+  /** Let people submit with some items still unranked (at least one placed). */
+  allowPartial?: boolean;
   /** Tiers from best to worst. Defaults to S through F. */
   tiers?: TierDefinition[];
   items: TierListItem[];

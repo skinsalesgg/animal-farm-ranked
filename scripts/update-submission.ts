@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 
-import { getItemMap, getTierIds, getTierListById } from "../src/lists";
+import { getTierIds, getTierListById, placementCountError } from "../src/lists";
 import { isValidTier } from "../src/lib/tiers";
 import type { Tier } from "../src/lib/types";
 import {
@@ -134,11 +134,10 @@ async function main() {
     }
   }
 
-  const itemMap = getItemMap(list);
-  const expected = itemMap.size;
-  if (placements.length !== expected) {
+  const countError = placementCountError(list, placements.length);
+  if (countError) {
     throw new Error(
-      `Expected ${expected} placements for ${options.listId}, got ${placements.length}.`,
+      `${countError} Got ${placements.length} of ${list.items.length} for ${options.listId}.`,
     );
   }
 

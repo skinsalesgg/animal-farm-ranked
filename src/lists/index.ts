@@ -47,6 +47,22 @@ export function getTierIds(list: TierListDefinition): string[] {
   return getListTiers(list).map((tier) => tier.id);
 }
 
+/**
+ * Why `placedCount` placements can't be submitted for this list, or null if
+ * they can. Lists need every item placed unless they allow partial submits.
+ */
+export function placementCountError(
+  list: TierListDefinition,
+  placedCount: number,
+): string | null {
+  const total = list.items.length;
+  if (placedCount > total) return "Too many placements.";
+  if (list.allowPartial) {
+    return placedCount >= 1 ? null : "Place at least one item in a tier.";
+  }
+  return placedCount === total ? null : "Every item must be placed in a tier.";
+}
+
 export function createInitialTierState(list: TierListDefinition): TierBoardState {
   const state = { unranked: list.items.map((item) => item.id) } as TierBoardState;
   for (const id of getTierIds(list)) state[id] = [];
