@@ -11,7 +11,7 @@ const CSFLOAT_SELLERS: TierListDefinition = {
     "Rank CSFloat sellers on their items, prices, etiquette and CSFloat bans, from GOAT down to LMAO BANNED.",
   rankGuide: {
     intro:
-      "Place each seller by weighing all four together. You don't need to use every tier.",
+      "Place each seller by weighing all four together. Skip anyone you don't know: you can submit with sellers left unranked.",
     criteria: [
       "Items: how good is what they sell?",
       "Prices: are they fair, or overpriced?",
@@ -19,6 +19,7 @@ const CSFLOAT_SELLERS: TierListDefinition = {
       "Bans: are they banned on CSFloat?",
     ],
   },
+  allowPartial: true,
   tiers: [
     { id: "GOAT", label: "GOAT" },
     { id: "GOOD", label: "GOOD" },
@@ -32,7 +33,7 @@ const CSFLOAT_SELLERS: TierListDefinition = {
   communityTitle: "CSFloat Sellers",
   communityLead: "",
   unrankedCopy: (remaining, total) =>
-    `Drag all ${total} sellers into tiers above (${remaining} remaining)`,
+    `Drag sellers into tiers above. Skip anyone you don't know (${total - remaining} of ${total} placed).`,
   items: [
     {
       id: "76561198305185709",

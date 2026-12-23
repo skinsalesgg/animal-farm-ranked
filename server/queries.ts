@@ -1,4 +1,9 @@
-import { TIER_LISTS, getTierIds, getTierListById } from "../src/lists";
+import {
+  TIER_LISTS,
+  getTierIds,
+  getTierListById,
+  placementCountError,
+} from "../src/lists";
 import { aggregatePlacements } from "../src/lib/aggregate";
 import { isValidTier } from "../src/lib/tiers";
 import type { Tier, TierPlacement } from "../src/lib/types";
@@ -252,10 +257,9 @@ export async function updateSubmissionPlacements(input: {
     throw new Error(`Submission not found: ${input.submissionId}`);
   }
 
-  if (input.placements.length !== itemMap.size) {
-    throw new Error(
-      `Expected ${itemMap.size} placements, got ${input.placements.length}.`,
-    );
+  const countError = placementCountError(list, input.placements.length);
+  if (countError) {
+    throw new Error(`${countError} Got ${input.placements.length} of ${itemMap.size}.`);
   }
 
   const seen = new Set<string>();

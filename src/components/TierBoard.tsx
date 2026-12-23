@@ -20,6 +20,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 
 import { hasPlacements, type RankProgress } from "../lib/progress";
+import { placementCountError } from "../lists";
 import { hasWordLabels } from "../lib/tiers";
 import type { TierBoardState } from "../lib/types";
 import { useTierListContext } from "../hooks/useTierListContext";
@@ -98,8 +99,9 @@ export function TierBoard({
     }),
   );
 
-  const unrankedCount = state.unranked.length;
-  const canSubmit = unrankedCount === 0;
+  const placedCount = list.items.length - state.unranked.length;
+  const placementError = placementCountError(list, placedCount);
+  const canSubmit = placementError === null;
   const activeItem = activeId ? itemMap.get(activeId) : undefined;
 
   function handleDragStart(event: DragStartEvent) {
@@ -177,7 +179,7 @@ export function TierBoard({
 
   async function handleSubmit() {
     if (!canSubmit) {
-      setError("Place every item in a tier before submitting.");
+      setError(placementError);
       return;
     }
 

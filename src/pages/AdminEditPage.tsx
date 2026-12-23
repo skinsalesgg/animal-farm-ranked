@@ -37,7 +37,14 @@ export default function AdminEditPage() {
         if (cancelled) return;
 
         const tierState = placementsToTierState(submission.placements, tierIds);
-        setInitialState({ ...tierState, unranked: [] });
+        // Partial submissions leave some items out: show those as unranked.
+        const placed = new Set(submission.placements.map((p) => p.itemId));
+        setInitialState({
+          ...tierState,
+          unranked: list.items
+            .map((item) => item.id)
+            .filter((itemId) => !placed.has(itemId)),
+        });
         setDisplayName(submission.displayName?.trim() ?? "");
       } catch (fetchError) {
         if (!cancelled) {
