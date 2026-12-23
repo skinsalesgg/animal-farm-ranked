@@ -2,7 +2,7 @@ import { Hono, type Context } from "hono";
 import { getCookie, setCookie } from "hono/cookie";
 import { nanoid } from "nanoid";
 
-import { getItemMap, getTierListById } from "../../src/lists";
+import { getItemMap, getTierIds, getTierListById } from "../../src/lists";
 import { isValidTier } from "../../src/lib/tiers";
 import type { Tier } from "../../src/lib/types";
 import { requireAdmin } from "../auth";
@@ -117,7 +117,7 @@ rankingsRoutes.post("/submissions", async (c) => {
     if (!itemMap.has(placement.itemId)) {
       return c.json({ error: "Invalid item." }, 400);
     }
-    if (!isValidTier(placement.tier)) {
+    if (!isValidTier(placement.tier, getTierIds(list))) {
       return c.json({ error: "Invalid tier." }, 400);
     }
     if (seen.has(placement.itemId)) {
@@ -183,7 +183,7 @@ async function updateSubmissionHandler(c: Context) {
     if (!itemMap.has(placement.itemId)) {
       return c.json({ error: "Invalid item." }, 400);
     }
-    if (!isValidTier(placement.tier)) {
+    if (!isValidTier(placement.tier, getTierIds(list))) {
       return c.json({ error: "Invalid tier." }, 400);
     }
     if (seen.has(placement.itemId)) {

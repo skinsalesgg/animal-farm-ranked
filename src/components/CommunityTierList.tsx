@@ -1,6 +1,6 @@
 import { groupByCommunityTier } from "../lib/aggregate";
 import type { AggregatedItem } from "../lib/types";
-import { TIERS } from "../lib/types";
+import { hasWordLabels, tierLabelClass } from "../lib/tiers";
 import { useTierListContext } from "../hooks/useTierListContext";
 
 import { TierItemCard } from "./TierItemCard";
@@ -14,8 +14,9 @@ export function CommunityTierList({
   aggregated,
   submissionCount,
 }: CommunityTierListProps) {
-  const { list } = useTierListContext();
-  const grouped = groupByCommunityTier(aggregated);
+  const { list, tiers, tierIds } = useTierListContext();
+  const grouped = groupByCommunityTier(aggregated, tierIds);
+  const wordLabels = hasWordLabels(tiers);
 
   if (submissionCount === 0) {
     return (
@@ -30,14 +31,12 @@ export function CommunityTierList({
     <div
       className={`tier-board${list.labeledImages ? " tier-board--labeled-images" : ""}${list.wideImages ? " tier-board--wide-images" : ""}`}
     >
-      {TIERS.map((tier) => (
-        <div key={tier} className="tier-row">
-          <div className={`tier-label tier-label--${tier.toLowerCase()}`}>
-            {tier}
-          </div>
+      {tiers.map((tier, index) => (
+        <div key={tier.id} className="tier-row">
+          <div className={tierLabelClass(index, wordLabels)}>{tier.label}</div>
           <div className="tier-dropzone">
-            {grouped[tier].length > 0 ? (
-              grouped[tier].map((entry) => (
+            {grouped[tier.id].length > 0 ? (
+              grouped[tier.id].map((entry) => (
                 <TierItemCard
                   key={entry.item.id}
                   item={entry.item}

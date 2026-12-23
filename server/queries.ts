@@ -1,4 +1,4 @@
-import { TIER_LISTS, getTierListById } from "../src/lists";
+import { TIER_LISTS, getTierIds, getTierListById } from "../src/lists";
 import { aggregatePlacements } from "../src/lib/aggregate";
 import { isValidTier } from "../src/lib/tiers";
 import type { Tier, TierPlacement } from "../src/lib/types";
@@ -62,6 +62,8 @@ export async function ensureAllListsSeeded() {
 
 export async function getAllPlacements(listId: string): Promise<TierPlacement[]> {
   await ensureListItemsSeeded(listId);
+  const list = getTierListById(listId);
+  const tierIds = list ? getTierIds(list) : [];
 
   const result = await client.execute({
     sql: "SELECT submission_id, item_id, tier FROM placements WHERE list_id = ?",
@@ -74,7 +76,7 @@ export async function getAllPlacements(listId: string): Promise<TierPlacement[]>
       itemId: String(row.item_id),
       tier: String(row.tier),
     }))
-    .filter((row) => isValidTier(row.tier))
+    .filter((row) => isValidTier(row.tier, tierIds))
     .map((row) => ({
       submissionId: row.submissionId,
       itemId: row.itemId,
@@ -126,6 +128,8 @@ export async function listRecentSubmissions(
 
 export async function getSubmissionById(listId: string, id: string) {
   await ensureListItemsSeeded(listId);
+  const list = getTierListById(listId);
+  const tierIds = list ? getTierIds(list) : [];
 
   const submissionResult = await client.execute({
     sql: "SELECT id, list_id, display_name, created_at FROM submissions WHERE id = ? AND list_id = ? LIMIT 1",
@@ -160,7 +164,7 @@ export async function getSubmissionById(listId: string, id: string) {
         itemId: String(row.item_id),
         tier: String(row.tier),
       }))
-      .filter((row) => isValidTier(row.tier))
+      .filter((row) => isValidTier(row.tier, tierIds))
       .map((row) => ({
         itemId: row.itemId,
         tier: row.tier as Tier,
@@ -177,7 +181,7 @@ export async function getCommunityData(listId: string) {
   const allPlacements = await getAllPlacements(listId);
   return {
     submissionCount: await getSubmissionCount(listId),
-    aggregated: aggregatePlacements(allPlacements, list.items),
+    aggregated: aggregatePlacements(allPlacements, list.items, getTierIds(list)),
   };
 }
 
@@ -237,6 +241,7 @@ export async function updateSubmissionPlacements(input: {
   }
 
   const itemMap = new Map(list.items.map((item) => [item.id, item]));
+  const tierIds = getTierIds(list);
 
   const submissionResult = await client.execute({
     sql: "SELECT id FROM submissions WHERE id = ? AND list_id = ? LIMIT 1",
@@ -258,7 +263,7 @@ export async function updateSubmissionPlacements(input: {
     if (!itemMap.has(placement.itemId)) {
       throw new Error(`Invalid item: ${placement.itemId}`);
     }
-    if (!isValidTier(placement.tier)) {
+    if (!isValidTier(placement.tier, tierIds)) {
       throw new Error(`Invalid tier for ${placement.itemId}: ${placement.tier}`);
     }
     if (seen.has(placement.itemId)) {

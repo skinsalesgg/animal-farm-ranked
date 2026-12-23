@@ -1,6 +1,7 @@
+import { getTierIds } from "../lists";
 import type { TierListDefinition } from "../lists/types";
 
-import { TIERS, type TierBoardState } from "./types";
+import type { TierBoardState } from "./types";
 
 /** An unfinished ranking kept in the browser so a reload or crash doesn't lose it. */
 export type RankProgress = {
@@ -39,7 +40,8 @@ export function loadRankProgress(
     const placed = new Set<string>();
     const state = {} as TierBoardState;
 
-    for (const container of [...TIERS, "unranked"] as const) {
+    // Tiers the list no longer has are skipped, so their items fall back to unranked.
+    for (const container of [...getTierIds(list), "unranked"]) {
       const ids = Array.isArray(saved[container]) ? saved[container] : [];
       state[container] = [];
       for (const id of ids) {
@@ -80,5 +82,7 @@ export function clearRankProgress(listId: string) {
 }
 
 export function hasPlacements(state: TierBoardState) {
-  return TIERS.some((tier) => state[tier].length > 0);
+  return Object.entries(state).some(
+    ([container, ids]) => container !== "unranked" && ids.length > 0,
+  );
 }

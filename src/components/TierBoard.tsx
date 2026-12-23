@@ -20,17 +20,14 @@ import {
 import { useEffect, useRef, useState } from "react";
 
 import { hasPlacements, type RankProgress } from "../lib/progress";
+import { hasWordLabels } from "../lib/tiers";
 import type { TierBoardState } from "../lib/types";
-import { TIERS } from "../lib/types";
 import { useTierListContext } from "../hooks/useTierListContext";
 
 import { ExportImageButton } from "./ExportImageButton";
 import { SortableTierItemCard } from "./SortableTierItemCard";
 import { TierDragPreview } from "./TierItemCard";
 import { TierRow } from "./TierRow";
-
-const CONTAINER_IDS = [...TIERS, "unranked"] as const;
-type ContainerId = (typeof CONTAINER_IDS)[number];
 
 type TierBoardProps = {
   initialState: TierBoardState;
@@ -48,8 +45,9 @@ type TierBoardProps = {
   onReset?: (displayName: string) => void;
 };
 
-function isContainerId(id: string): id is ContainerId {
-  return CONTAINER_IDS.includes(id as ContainerId);
+/** Containers are the board's keys: each tier id plus "unranked". */
+function isContainerId(board: TierBoardState, id: string) {
+  return Object.hasOwn(board, id);
 }
 
 const collisionDetection: CollisionDetection = (args) => {
@@ -61,10 +59,10 @@ const collisionDetection: CollisionDetection = (args) => {
 function findContainerInState(
   board: TierBoardState,
   id: string,
-): ContainerId | null {
-  if (isContainerId(id)) return id;
-  for (const containerId of CONTAINER_IDS) {
-    if (board[containerId].includes(id)) return containerId;
+): string | null {
+  if (isContainerId(board, id)) return id;
+  for (const [containerId, ids] of Object.entries(board)) {
+    if (ids.includes(id)) return containerId;
   }
   return null;
 }
@@ -78,7 +76,7 @@ export function TierBoard({
   onProgress,
   onReset,
 }: TierBoardProps) {
-  const { list, itemMap } = useTierListContext();
+  const { list, itemMap, tiers } = useTierListContext();
   const [state, setState] = useState<TierBoardState>(initialState);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [displayName, setDisplayName] = useState(initialDisplayName);
@@ -175,7 +173,9 @@ export function TierBoard({
       }
       const items = current[container];
       const from = items.indexOf(activeItemId);
-      const to = isContainerId(overId) ? items.length - 1 : items.indexOf(overId);
+      const to = isContainerId(current, overId)
+        ? items.length - 1
+        : items.indexOf(overId);
       if (from === -1 || to === -1 || from === to) return current;
       return { ...current, [container]: arrayMove(items, from, to) };
     });
@@ -221,11 +221,13 @@ export function TierBoard({
         className={`tier-rank-layout${list.labeledImages ? " tier-rank-layout--labeled-images" : ""}${list.wideImages ? " tier-rank-layout--wide-images" : ""}`}
       >
         <div className="tier-board">
-          {TIERS.map((tier) => (
+          {tiers.map((tier, index) => (
             <TierRow
-              key={tier}
+              key={tier.id}
               tier={tier}
-              itemIds={state[tier]}
+              index={index}
+              wordLabels={hasWordLabels(tiers)}
+              itemIds={state[tier.id] ?? []}
               itemMap={itemMap}
             />
           ))}

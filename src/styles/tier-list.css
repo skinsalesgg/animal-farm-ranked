@@ -30,13 +30,15 @@
   letter-spacing: -0.04em;
 }
 
-.tier-label--s { background: #c0392b; color: #fff; }
-.tier-label--a { background: #d35400; color: #fff; }
-.tier-label--b { background: #d4ac0d; color: #111; }
-.tier-label--c { background: #82c91e; color: #111; }
-.tier-label--d { background: #339af0; color: #111; }
-.tier-label--e { background: #845ef7; color: #fff; }
-.tier-label--f { background: #495057; color: #fff; }
+/* Label colors by tier position, best first (keep in sync with TIER_COLORS in src/lib/tiers.ts). */
+.tier-label--0 { background: #c0392b; color: #fff; }
+.tier-label--1 { background: #d35400; color: #fff; }
+.tier-label--2 { background: #d4ac0d; color: #111; }
+.tier-label--3 { background: #82c91e; color: #111; }
+.tier-label--4 { background: #339af0; color: #111; }
+.tier-label--5 { background: #845ef7; color: #fff; }
+.tier-label--6 { background: #495057; color: #fff; }
+.tier-label--7 { background: #d6336c; color: #fff; }
 
 .tier-dropzone {
   display: flex;
@@ -124,6 +126,37 @@
 
 .tier-item-card:active {
   cursor: grabbing;
+}
+
+/* Read-only cards with external links (e.g. Steam, CSFloat). */
+.tier-item-card--linked {
+  cursor: default;
+  touch-action: auto;
+}
+
+.tier-item-card--linked:active {
+  cursor: default;
+}
+
+.tier-item-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--space-1);
+  font-size: var(--text-2xs);
+  line-height: 1.25;
+}
+
+.tier-item-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tier-item-link:hover,
+.tier-item-link:focus-visible {
+  color: var(--text-primary);
+  text-decoration: underline;
 }
 
 .tier-item-card.is-dragging {
@@ -979,4 +1012,17 @@
   .admin-submission-actions {
     justify-content: space-between;
   }
+}
+
+/* Lists with word labels ("BAN THEM"): every label, letters included, gets the
+   same width and type so the column lines up. Two classes so this wins over
+   the per-page .tier-label sizes above. */
+.tier-label.tier-label--long {
+  width: 4.5rem;
+  padding: 0 var(--space-1);
+  font-size: var(--text-sm);
+  letter-spacing: 0;
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
 }

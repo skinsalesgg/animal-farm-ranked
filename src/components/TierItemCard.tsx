@@ -26,9 +26,13 @@ export function TierItemCard({
       ? `${item.label} · ${score.toFixed(2)} · ${votes} vote${votes === 1 ? "" : "s"}`
       : item.label;
 
+  // Image-only tiles have no room for text. On draggable cards a plain click
+  // still opens a link: the drag sensor needs a few pixels of movement first.
+  const links = !imageOnly && item.links?.length ? item.links : null;
+
   return (
     <div
-      className={`tier-item-card${imageOnly ? " tier-item-card--image-only" : ""}${dragging ? " is-dragging" : ""}`}
+      className={`tier-item-card${imageOnly ? " tier-item-card--image-only" : ""}${links && !draggable ? " tier-item-card--linked" : ""}${dragging ? " is-dragging" : ""}`}
       title={tooltip}
       data-draggable={draggable ? "true" : undefined}
     >
@@ -53,6 +57,22 @@ export function TierItemCard({
         ) : (
           <p className="tier-item-name">{item.label}</p>
         )
+      ) : null}
+      {links ? (
+        <p className="tier-item-links">
+          {links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="tier-item-link"
+              draggable={false}
+            >
+              {link.label}
+            </a>
+          ))}
+        </p>
       ) : null}
     </div>
   );

@@ -16,7 +16,7 @@ import { useTierListContext } from "../hooks/useTierListContext";
 import { TierBoard } from "./TierBoard";
 
 export function RankPageClient() {
-  const { list } = useTierListContext();
+  const { list, tierIds } = useTierListContext();
   const navigate = useNavigate();
   const [initial, setInitial] = useState<RankProgress>(
     () =>
@@ -36,7 +36,7 @@ export function RankPageClient() {
     const result = await rankingsApi.createSubmission(list.id, {
       displayName: displayName.trim(),
       website: honeypot,
-      placements: tierStateToSubmissionPayload(state),
+      placements: tierStateToSubmissionPayload(state, tierIds),
     });
     clearRankProgress(list.id);
     navigate(`/${list.slug}/r/${result.id}`);
