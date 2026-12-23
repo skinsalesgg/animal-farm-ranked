@@ -3,7 +3,10 @@ import kato2014Papers from "./kato-2014-papers";
 import cs2RushMaps from "./cs2-rush-maps";
 import ak47Skins from "./ak-47-skins";
 import m4a4Skins from "./m4a4-skins";
-import type { TierListDefinition, TierListItem } from "./types";
+import floatResellers from "./float-resellers";
+import { DEFAULT_TIERS } from "../lib/tiers";
+import type { TierBoardState } from "../lib/types";
+import type { TierDefinition, TierListDefinition, TierListItem } from "./types";
 
 /** Add new tier list modules here. */
 export const TIER_LISTS: TierListDefinition[] = [
@@ -12,6 +15,7 @@ export const TIER_LISTS: TierListDefinition[] = [
   cs2RushMaps,
   ak47Skins,
   m4a4Skins,
+  floatResellers,
 ];
 
 const byId = new Map(TIER_LISTS.map((list) => [list.id, list]));
@@ -33,15 +37,18 @@ export function getItemMap(
   return new Map(list.items.map((item) => [item.id, item]));
 }
 
-export function createInitialTierState(list: TierListDefinition) {
-  return {
-    S: [] as string[],
-    A: [] as string[],
-    B: [] as string[],
-    C: [] as string[],
-    D: [] as string[],
-    E: [] as string[],
-    F: [] as string[],
-    unranked: list.items.map((item) => item.id),
-  };
+/** The list's tiers, best first. */
+export function getListTiers(list: TierListDefinition): readonly TierDefinition[] {
+  return list.tiers?.length ? list.tiers : DEFAULT_TIERS;
+}
+
+/** The list's tier ids, best first. */
+export function getTierIds(list: TierListDefinition): string[] {
+  return getListTiers(list).map((tier) => tier.id);
+}
+
+export function createInitialTierState(list: TierListDefinition): TierBoardState {
+  const state = { unranked: list.items.map((item) => item.id) } as TierBoardState;
+  for (const id of getTierIds(list)) state[id] = [];
+  return state;
 }

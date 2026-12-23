@@ -1,16 +1,8 @@
+import { getListTiers } from "../lists";
 import type { TierListDefinition } from "../lists/types";
 
-import { TIERS, type Tier, type TierItem } from "./types";
-
-const TIER_COLORS: Record<Tier, { bg: string; fg: string }> = {
-  S: { bg: "#c0392b", fg: "#fff" },
-  A: { bg: "#d35400", fg: "#fff" },
-  B: { bg: "#d4ac0d", fg: "#111" },
-  C: { bg: "#82c91e", fg: "#111" },
-  D: { bg: "#339af0", fg: "#111" },
-  E: { bg: "#845ef7", fg: "#fff" },
-  F: { bg: "#495057", fg: "#fff" },
-};
+import { tierColor } from "./tiers";
+import type { Tier, TierItem } from "./types";
 
 const PAGE_BG = "#0d0c0a";
 const ROW_BG = "#131110";
@@ -65,7 +57,9 @@ export async function renderTierListImage(options: {
     Math.floor((WIDTH - PAD * 2 - LABEL_W - GAP) / (tileW + GAP)),
   );
 
-  const ids = TIERS.flatMap((tier) => tiers[tier]);
+  const listTiers = getListTiers(list);
+  const rows = listTiers.map((tier) => tiers[tier.id] ?? []);
+  const ids = rows.flat();
   const images = new Map<string, HTMLImageElement | null>();
   await Promise.all([
     document.fonts?.ready,
@@ -75,8 +69,8 @@ export async function renderTierListImage(options: {
     }),
   ]);
 
-  const rowHeights = TIERS.map((tier) => {
-    const lines = Math.max(1, Math.ceil(tiers[tier].length / perRow));
+  const rowHeights = rows.map((rowIds) => {
+    const lines = Math.max(1, Math.ceil(rowIds.length / perRow));
     return lines * tileH + (lines - 1) * GAP + GAP * 2;
   });
   const headerH = 88;
@@ -85,7 +79,7 @@ export async function renderTierListImage(options: {
     PAD +
     headerH +
     rowHeights.reduce((sum, h) => sum + h, 0) +
-    ROW_GAP * (TIERS.length - 1) +
+    ROW_GAP * (listTiers.length - 1) +
     footerH;
 
   const ratio = 2;
@@ -108,24 +102,25 @@ export async function renderTierListImage(options: {
   ctx.fillText(title, PAD, PAD + 60);
 
   let y = PAD + headerH;
-  TIERS.forEach((tier, index) => {
+  listTiers.forEach((tier, index) => {
     const rowH = rowHeights[index];
-    const color = TIER_COLORS[tier];
+    const color = tierColor(index);
 
     ctx.fillStyle = color.bg;
     ctx.fillRect(PAD, y, LABEL_W, rowH);
     ctx.fillStyle = color.fg;
-    ctx.font = `700 36px ${FONT}`;
+    // Single letters stay big; word labels ("BAN THEM") shrink to fit.
+    ctx.font = `700 ${tier.label.length > 2 ? 18 : 36}px ${FONT}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(tier, PAD + LABEL_W / 2, y + rowH / 2);
+    ctx.fillText(tier.label, PAD + LABEL_W / 2, y + rowH / 2, LABEL_W - 12);
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
 
     ctx.fillStyle = ROW_BG;
     ctx.fillRect(PAD + LABEL_W, y, WIDTH - PAD * 2 - LABEL_W, rowH);
 
-    tiers[tier].forEach((id, position) => {
+    rows[index].forEach((id, position) => {
       const col = position % perRow;
       const line = Math.floor(position / perRow);
       const x = PAD + LABEL_W + GAP + col * (tileW + GAP);

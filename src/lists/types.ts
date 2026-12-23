@@ -1,8 +1,21 @@
+export type TierDefinition = {
+  /** Stored with each placement: never change it once a list has submissions. */
+  id: string;
+  label: string;
+};
+
+export type TierItemLink = {
+  label: string;
+  href: string;
+};
+
 export type TierListItem = {
   id: string;
   name: string;
   label: string;
   imageUrl: string;
+  /** Optional external links (e.g. Steam, CSFloat), shown in read-only views. */
+  links?: TierItemLink[];
   sortOrder: number;
 };
 
@@ -21,5 +34,7 @@ export type TierListDefinition = {
   labeledImages?: boolean;
   /** Images are wide (e.g. weapon skins): use wide tiles instead of squares. */
   wideImages?: boolean;
+  /** Tiers from best to worst. Defaults to S through F. */
+  tiers?: TierDefinition[];
   items: TierListItem[];
 };

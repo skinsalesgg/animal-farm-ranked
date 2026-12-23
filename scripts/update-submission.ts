@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 
-import { getItemMap, getTierListById } from "../src/lists";
+import { getItemMap, getTierIds, getTierListById } from "../src/lists";
 import { isValidTier } from "../src/lib/tiers";
 import type { Tier } from "../src/lib/types";
 import {
@@ -54,7 +54,7 @@ function parseArgs(argv: string[]) {
       case "--tier": {
         const pair = argv[++i] ?? "";
         const [itemId, tier] = pair.split(":");
-        if (!itemId || !tier || !isValidTier(tier)) {
+        if (!itemId || !tier) {
           throw new Error(`Invalid --tier value "${pair}". Use item_id:S format.`);
         }
         options.tiers.push({ itemId, tier });
@@ -82,7 +82,7 @@ function loadPlacementsFromFile(path: string): PlacementInput[] {
     throw new Error("Placements file must be a JSON array.");
   }
   for (const entry of raw) {
-    if (!entry.itemId || !isValidTier(entry.tier)) {
+    if (!entry.itemId || !entry.tier) {
       throw new Error(`Invalid placement entry: ${JSON.stringify(entry)}`);
     }
   }
@@ -123,6 +123,15 @@ async function main() {
 
   if (placements.length === 0) {
     throw new Error("Provide --file or one or more --tier item_id:S arguments.");
+  }
+
+  const tierIds = getTierIds(list);
+  for (const placement of placements) {
+    if (!isValidTier(placement.tier, tierIds)) {
+      throw new Error(
+        `Invalid tier "${placement.tier}" for ${placement.itemId}. ${options.listId} uses: ${tierIds.join(", ")}.`,
+      );
+    }
   }
 
   const itemMap = getItemMap(list);

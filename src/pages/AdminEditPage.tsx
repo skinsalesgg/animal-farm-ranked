@@ -10,7 +10,7 @@ import type { TierBoardState } from "../lib/types";
 import { useTierListContext } from "../hooks/useTierListContext";
 
 export default function AdminEditPage() {
-  const { list, itemMap } = useTierListContext();
+  const { list, itemMap, tierIds } = useTierListContext();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [initialState, setInitialState] = useState<TierBoardState | null>(null);
@@ -36,7 +36,7 @@ export default function AdminEditPage() {
         const submission = await rankingsApi.getSubmission(list.id, id!);
         if (cancelled) return;
 
-        const tierState = placementsToTierState(submission.placements);
+        const tierState = placementsToTierState(submission.placements, tierIds);
         setInitialState({ ...tierState, unranked: [] });
         setDisplayName(submission.displayName?.trim() ?? "");
       } catch (fetchError) {
@@ -73,7 +73,7 @@ export default function AdminEditPage() {
 
     await rankingsApi.updateSubmission(list.id, id, {
       displayName: nextDisplayName.trim(),
-      placements: tierStateToSubmissionPayload(state),
+      placements: tierStateToSubmissionPayload(state, tierIds),
     });
     setDisplayName(nextDisplayName.trim());
     setSaved(true);

@@ -10,7 +10,7 @@ import { placementsToTierState } from "../lib/aggregate";
 import { useTierListContext } from "../hooks/useTierListContext";
 
 export default function SharePage() {
-  const { list } = useTierListContext();
+  const { list, tierIds } = useTierListContext();
   const { id } = useParams<{ id: string }>();
   const [placements, setPlacements] = useState<
     Array<{ itemId: string; tier: Tier }>
@@ -68,7 +68,7 @@ export default function SharePage() {
         <div className="tier-page-header-actions">
           {!loading && !error ? (
             <ExportImageButton
-              tiers={placementsToTierState(placements)}
+              tiers={placementsToTierState(placements, tierIds)}
               name={pageTitle}
               className="tier-btn tier-btn-ghost tier-page-cta"
             />
