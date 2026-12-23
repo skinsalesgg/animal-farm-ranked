@@ -8,7 +8,17 @@ const CSFLOAT_SELLERS: TierListDefinition = {
   description: "Community tier lists for 30 CSFloat sellers.",
   rankTitle: "Rank the CSFloat sellers",
   rankLead:
-    "Drag each CSFloat seller into a tier, from GOAT down to LMAO. You don't need to use every tier — unused tiers are ignored on submit.",
+    "Rank CSFloat sellers on their items, prices, etiquette and CSFloat bans, from GOAT down to LMAO BANNED.",
+  rankGuide: {
+    intro:
+      "Place each seller by weighing all four together. You don't need to use every tier.",
+    criteria: [
+      "Items: how good is what they sell?",
+      "Prices: are they fair, or overpriced?",
+      "Etiquette: relisting, bargaining, how they treat buyers.",
+      "Bans: are they banned on CSFloat?",
+    ],
+  },
   tiers: [
     { id: "GOAT", label: "GOAT" },
     { id: "GOOD", label: "GOOD" },
@@ -16,8 +26,8 @@ const CSFLOAT_SELLERS: TierListDefinition = {
     { id: "BAD", label: "BAD" },
     { id: "EVIL", label: "EVIL" },
     { id: "BAN_THEM", label: "BAN THEM" },
-    { id: "WHO", label: "WHO" },
-    { id: "LMAO", label: "LMAO" },
+    { id: "WHO", label: "WHO???" },
+    { id: "LMAO", label: "LMAO BANNED" },
   ],
   communityTitle: "CSFloat Sellers",
   communityLead: "",

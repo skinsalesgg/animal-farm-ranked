@@ -34,6 +34,12 @@ export type TierListDefinition = {
   labeledImages?: boolean;
   /** Images are wide (e.g. weapon skins): use wide tiles instead of squares. */
   wideImages?: boolean;
+  /** Optional "How to rank" panel shown above the board on the rank page. */
+  rankGuide?: {
+    intro: string;
+    /** What to weigh, in order. */
+    criteria: string[];
+  };
   /** Tiers from best to worst. Defaults to S through F. */
   tiers?: TierDefinition[];
   items: TierListItem[];
