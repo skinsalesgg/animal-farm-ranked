@@ -44,6 +44,7 @@ export function CommunityTierList({
                   hideName={list.labeledImages}
                   score={entry.score}
                   votes={entry.votes}
+                  tierVotes={entry.tierVotes}
                 />
               ))
             ) : (
