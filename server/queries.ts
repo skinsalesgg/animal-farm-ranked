@@ -1,5 +1,6 @@
 import {
   TIER_LISTS,
+  getListTiers,
   getTierIds,
   getTierListById,
   placementCountError,
@@ -187,13 +188,12 @@ export async function getCommunityData(listId: string) {
   }
 
   const allPlacements = await getAllPlacements(listId);
-  const aggregate =
-    list.communityRule === "most-votes"
-      ? aggregateByMostVotes
-      : aggregatePlacements;
   return {
     submissionCount: await getSubmissionCount(listId),
-    aggregated: aggregate(allPlacements, list.items, getTierIds(list)),
+    aggregated:
+      list.communityRule === "most-votes"
+        ? aggregateByMostVotes(allPlacements, list.items, getListTiers(list))
+        : aggregatePlacements(allPlacements, list.items, getTierIds(list)),
   };
 }
 

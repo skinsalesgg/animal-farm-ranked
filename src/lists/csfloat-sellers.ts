@@ -28,7 +28,7 @@ const CSFLOAT_SELLERS: TierListDefinition = {
     { id: "BAD", label: "BAD" },
     { id: "EVIL", label: "EVIL" },
     { id: "BAN_THEM", label: "BAN THEM" },
-    { id: "WHO", label: "WHO???" },
+    { id: "WHO", label: "WHO???", losesTies: true },
     { id: "LMAO", label: "LMAO BANNED" },
   ],
   communityTitle: "CSFloat Sellers",

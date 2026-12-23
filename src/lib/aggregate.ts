@@ -3,6 +3,7 @@ import {
   isValidTier,
   tierToScore,
 } from "./tiers";
+import type { TierDefinition } from "../lists/types";
 import type {
   AggregatedItem,
   Tier,
@@ -76,13 +77,20 @@ export function aggregatePlacements(
 
 /**
  * Community tiers by most votes: each item goes in the tier most people chose,
- * the lower one on a tie. Inside a tier, the largest share of votes comes first.
+ * the lower one on a tie, except that a `losesTies` tier only wins outright.
+ * Inside a tier, the largest share of votes comes first.
  */
 export function aggregateByMostVotes(
   placements: TierPlacement[],
   items: TierItem[],
-  tierIds: readonly Tier[],
+  tiers: readonly TierDefinition[],
 ): AggregatedItem[] {
+  const tierIds = tiers.map((tier) => tier.id);
+  // Later tiers win ties: the ones that lose them first, then best to worst.
+  const tieOrder = [
+    ...tiers.filter((tier) => tier.losesTies),
+    ...tiers.filter((tier) => !tier.losesTies),
+  ].map((tier) => tier.id);
   const aggregated = aggregatePlacements(placements, items, tierIds);
 
   const countsByItem = new Map<string, Map<Tier, number>>();
@@ -95,8 +103,7 @@ export function aggregateByMostVotes(
   for (const entry of aggregated) {
     const counts = countsByItem.get(entry.item.id);
     let tierVotes = 0;
-    // Best tier to worst, so ">=" gives a tie to the lower tier.
-    for (const tier of tierIds) {
+    for (const tier of tieOrder) {
       const count = counts?.get(tier) ?? 0;
       if (count > 0 && count >= tierVotes) {
         entry.communityTier = tier;
