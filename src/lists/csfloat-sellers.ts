@@ -8,9 +8,9 @@ const CSFLOAT_SELLERS: TierListDefinition = {
   description: "Community tier lists for 30 CSFloat sellers.",
   rankTitle: "Rank the CSFloat sellers",
   rankLead:
-    "Drag each CSFloat seller into a tier, from S down to LMAO. You don't need to use every tier — unused tiers are ignored on submit.",
+    "Drag each CSFloat seller into a tier, from GOAT down to LMAO. You don't need to use every tier — unused tiers are ignored on submit.",
   tiers: [
-    { id: "S", label: "S" },
+    { id: "GOAT", label: "GOAT" },
     { id: "GOOD", label: "GOOD" },
     { id: "MID", label: "MID" },
     { id: "BAD", label: "BAD" },
